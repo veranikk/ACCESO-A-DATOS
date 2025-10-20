@@ -1,0 +1,24 @@
+package acceso_a_datos;
+
+import java.io.IOException;
+import java.io.RandomAccessFile;
+
+public class PruebaRandomAccessFile {
+
+	public static void main(String[] args) throws IOException {
+		RandomAccessFile raf = new RandomAccessFile("registros.dat", "rw");
+
+		// Escribir tres registros
+		raf.writeUTF("Alumno1");
+		raf.writeUTF("Alumno2");
+		raf.writeUTF("Alumno3");
+
+		// Ir al segundo registro
+		raf.seek(raf.getFilePointer() - 14); // Estimación de salto
+		String nombre = raf.readUTF();
+		System.out.println("Registro leído: " + nombre);
+
+		raf.close();
+		}
+	
+}
